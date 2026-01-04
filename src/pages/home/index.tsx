@@ -2,6 +2,8 @@ import { useContext, useEffect, useState } from "react";
 import { BsCartPlus } from "react-icons/bs";
 import { api } from "../../services/api";
 import { CartContext } from "../../contexts/CartContext";
+import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export interface ProductProps{
     id: number;
@@ -14,6 +16,7 @@ export interface ProductProps{
 export function Home(){
     const [ products, setProducts ] = useState<ProductProps[]>([]);
     const { addItemCart } = useContext(CartContext);
+    const navigate = useNavigate();
 
     useEffect(() => {
         async function getProducts(){
@@ -27,6 +30,12 @@ export function Home(){
 
     function handleAddCart(product: ProductProps){
         addItemCart(product);
+        toast.success("Item adicionado ao carrinho", {
+            style:{
+                backgroundColor: "#121212",
+                color: "#FFF"
+            }
+        });
     }
 
     return (
@@ -37,7 +46,8 @@ export function Home(){
                 {products.map((product) => (
                     <section key={product.id} className="w-full flex flex-col bg-zinc-300 items-center rounded-xl">
                         <img 
-                            className="w-[90%] rounded-lg max-h-70 mb-2 mt-2"
+                            onClick={() => navigate(`/product/${product.id}`)}
+                            className="w-[90%] rounded-lg max-h-70 mb-2 mt-2 cursor-pointer"
                             src={product.cover} 
                             alt={product.title} 
                         />

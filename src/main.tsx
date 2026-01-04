@@ -4,10 +4,14 @@ import './index.css'
 import { router } from './App'
 import { RouterProvider } from 'react-router-dom'
 import CartProvider from './contexts/CartContext'
+import { Toaster } from 'react-hot-toast'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <CartProvider>
+      <Toaster
+        position='top-center'
+      ></Toaster>
       <RouterProvider router={router}/>
     </CartProvider>
   </StrictMode>,
